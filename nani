@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No pienso rendirme</title>
+<style>
+
+  /* ===========================================================
+     PARA EDITAR: busca los comentarios "EDITA AQUÍ" más abajo
+     para poner nombres, ciudades, km, fecha y tu firma.
+     =========================================================== */
+
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --paper: #F2EFE9;
+    --ink: #221F1A;
+    --ink-soft: #4A453D;
+    --accent: #9C4A2E;
+    --line: #D8D2C4;
+    --mono-dim: #6B7268;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+
+  body{
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    padding: 64px 24px 96px;
+  }
+
+  main{
+    width: 100%;
+    max-width: 560px;
+  }
+
+  #cover{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    transition: opacity 0.5s ease;
+  }
+
+  #cover .cover-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--mono-dim);
+  }
+
+  #openBtn{
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 14px 34px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  #openBtn:hover{
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #openBtn:active{
+    transform: scale(0.98);
+  }
+
+  #openBtn:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  #cover.hidden{
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  #content{
+    display:none;
+  }
+
+  #content.visible{
+    display:block;
+  }
+
+  .readout{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--mono-dim);
+    letter-spacing: 0.02em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 16px 18px;
+    margin-bottom: 48px;
+    cursor: default;
+  }
+
+  .readout .row{
+    display:flex;
+    justify-content: space-between;
+    padding: 3px 0;
+  }
+
+  .readout .row + .row{
+    border-top: 1px dashed var(--line);
+  }
+
+  .readout .km{
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .headline{
+    font-size: clamp(26px, 5vw, 34px);
+    line-height: 1.28;
+    font-weight: 600;
+    margin: 0 0 32px;
+    max-width: 20ch;
+  }
+
+  .body-text p{
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    max-width: 58ch;
+  }
+
+  .body-text strong{
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .divider{
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 40px 0;
+  }
+
+  .signoff{
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .signature{
+    margin-top: 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--mono-dim);
+  }
+
+  .fade-in{
+    opacity: 0;
+    transform: translateY(6px);
+    animation: rise 0.7s ease forwards;
+  }
+
+  @keyframes rise{
+    to{ opacity:1; transform:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .fade-in{ animation:none; opacity:1; transform:none; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-label">TIENES UN MENSAJE</div>
+  <button id="openBtn" type="button">Para Nani</button>
+</div>
+
+<main id="content">
+
+  <!-- ============ EDITA AQUÍ: datos de la distancia ============ -->
+  <div class="readout" id="readout">
+    <div class="row"><span>ORIGEN</span><span>Barquisimeto, VE</span></div>
+    <div class="row"><span>DESTINO</span><span>Sevilla, ES</span></div>
+    <div class="row"><span>DISTANCIA</span><span><span class="km" id="kmCounter">0</span> km</span></div>
+    <div class="row"><span>DÍAS ASÍ</span><span id="dias">0</span></div>
+  </div>
+  <!-- ============================================================ -->
+
+  <h1 class="headline fade-in" style="animation-delay:0.05s">
+    No estoy escribiendo esto para sonar bonito.
+  </h1>
+
+  <div class="body-text">
+    <p class="fade-in" style="animation-delay:0.15s">
+      Lo escribo porque hay cosas que en una llamada puedo llegar a decir a medias, y quiero decir esta completa.
+    </p>
+
+    <p class="fade-in" style="animation-delay:0.25s">
+      La distancia no es fácil. No voy a decir que no pesa, o que no hay días en los que las ganas de verte en persona duelen más de lo normal. Si te he pensado mucho. Pero si de algo estoy seguro, es de esto: <strong>no pienso rendirme.</strong>
+    </p>
+
+    <p class="fade-in" style="animation-delay:0.35s">
+      No es una promesa que digo porque toca decirla. Es una decisión. Y las decisiones se sostienen incluso los días en que no hay garantías de nada, he aprendido eso.
+    </p>
+
+    <p class="fade-in" style="animation-delay:0.45s">
+      Y si en algún momento las cosas no salen como esperamos, si el tiempo, la distancia o la vida deciden que esto no funciona, quiero que lo sepas desde ahora: <strong>eso no va a cambiar la forma en que te veo.</strong> No vas a dejar de tener mi apoyo. No vas a dejar de importarme. Eso no depende de un resultado.
+    </p>
+
+    <p class="fade-in" style="animation-delay:0.55s">
+      Esto no es una cuenta regresiva, ni una postal. Es simplemente esto: sigo aquí, voy a seguir aquí, y eso no es negociable.
+    </p>
+  </div>
+
+  <hr class="divider fade-in" style="animation-delay:0.6s">
+
+  <div class="signoff fade-in" style="animation-delay:0.65s">
+    Te quiero, te extraño, te admiro y te aprecio.
+    <!-- EDITA AQUÍ: tu firma o nombre -->
+    <div class="signature">— Daniel</div>
+  </div>
+
+</main>
+
+<script>
+  // ======== EDITA AQUÍ: pon la distancia real en km ========
+  const KM_TARGET = 6980; // distancia aprox. Barquisimeto–Sevilla en línea recta
+  // ======== EDITA AQUÍ: fecha en que empezó la relación a distancia ========
+  const START_DATE = "2026-01-01"; // formato AAAA-MM-DD, pon la fecha real
+
+  const cover = document.getElementById('cover');
+  const content = document.getElementById('content');
+  const openBtn = document.getElementById('openBtn');
+
+  openBtn.addEventListener('click', () => {
+    cover.classList.add('hidden');
+    content.classList.add('visible');
+    runCounters();
+  }, { once: true });
+
+  function runCounters(){
+    // Animación de conteo del kilometraje (un solo momento de movimiento)
+    const kmEl = document.getElementById('kmCounter');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (KM_TARGET > 0) {
+      if (prefersReduced) {
+        kmEl.textContent = KM_TARGET.toLocaleString('es-ES');
+      } else {
+        let start = null;
+        const duration = 900;
+        function step(ts){
+          if(!start) start = ts;
+          const progress = Math.min((ts - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          kmEl.textContent = Math.floor(eased * KM_TARGET).toLocaleString('es-ES');
+          if(progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+
+    // Cálculo de días desde el inicio de la relación a distancia
+    const diasEl = document.getElementById('dias');
+    try {
+      const start = new Date(START_DATE);
+      const now = new Date();
+      const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      diasEl.textContent = diff.toLocaleString('es-ES');
+    } catch(e) {
+      diasEl.textContent = "—";
+    }
+  }
+</script>
+
+</body>
+</html>
